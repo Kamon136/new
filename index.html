@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>АИС «Успеваемость+» — учёт посещаемости и успеваемости</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand__logo">АИС</div>
+        <div>
+          <div class="brand__name">Успеваемость+</div>
+          <div class="brand__desc">Учёт посещаемости и успеваемости</div>
+        </div>
+      </div>
+      <nav class="nav">
+        <button class="nav__item nav__item--active" data-section="dashboard">Панель</button>
+        <button class="nav__item" data-section="attendance">Посещаемость</button>
+        <button class="nav__item" data-section="grades">Успеваемость</button>
+        <button class="nav__item" data-section="analytics">Аналитика</button>
+        <button class="nav__item" data-section="schedule">Расписание</button>
+        <button class="nav__item" data-section="reports">Отчёты</button>
+        <button class="nav__item" data-section="settings">Настройки</button>
+      </nav>
+      <div class="sidebar__footer">
+        <div class="sync">
+          <span class="sync__status"></span>
+          Синхронизация активна
+        </div>
+        <button class="secondary" id="toggleTheme">Сменить тему</button>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="header">
+        <div>
+          <h1>Автоматизированная информационная система</h1>
+          <p>Комплексное управление посещаемостью, успеваемостью и академическими рисками.</p>
+        </div>
+        <div class="header__actions">
+          <div class="filter">
+            <label for="classFilter">Класс</label>
+            <select id="classFilter"></select>
+          </div>
+          <div class="filter">
+            <label for="periodFilter">Период</label>
+            <select id="periodFilter">
+              <option value="week">Последняя неделя</option>
+              <option value="month" selected>Последний месяц</option>
+              <option value="quarter">Квартал</option>
+            </select>
+          </div>
+          <button class="primary" id="createReport">Сформировать отчёт</button>
+        </div>
+      </header>
+
+      <section class="section section--active" id="dashboard">
+        <div class="cards" id="metrics"></div>
+        <div class="grid">
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Сводка рисков</h2>
+              <button class="ghost" id="refreshRisks">Обновить</button>
+            </div>
+            <div id="riskList" class="risk-list"></div>
+          </div>
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Активность преподавателей</h2>
+              <span class="badge">Онлайн</span>
+            </div>
+            <div class="teacher-activity" id="teacherActivity"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="attendance">
+        <div class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Журнал посещаемости</h2>
+              <p>Отметки фиксируются в режиме реального времени по данным турникетов и мобильных приложений.</p>
+            </div>
+            <div class="panel__actions">
+              <input type="date" id="attendanceDate" />
+              <button class="secondary" id="markAllPresent">Отметить всех</button>
+            </div>
+          </div>
+          <table class="table" id="attendanceTable">
+            <thead>
+              <tr>
+                <th>Студент</th>
+                <th>Группа</th>
+                <th>Статус</th>
+                <th>Причина</th>
+                <th>Комментарий</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="section" id="grades">
+        <div class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Успеваемость</h2>
+              <p>Срез оценок, динамика освоения компетенций и своевременная обратная связь.</p>
+            </div>
+            <div class="panel__actions">
+              <select id="subjectFilter"></select>
+              <button class="secondary" id="exportGrades">Экспортировать</button>
+            </div>
+          </div>
+          <div class="gradebook" id="gradebook"></div>
+        </div>
+      </section>
+
+      <section class="section" id="analytics">
+        <div class="grid">
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Средний балл по дисциплинам</h2>
+              <span class="badge badge--info">обновлено 2 мин назад</span>
+            </div>
+            <div class="chart" id="gradeChart"></div>
+          </div>
+          <div class="panel">
+            <div class="panel__header">
+              <h2>Посещаемость по классам</h2>
+              <span class="badge badge--success">прогноз</span>
+            </div>
+            <div class="chart" id="attendanceChart"></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="panel__header">
+            <h2>Предиктивные сигналы</h2>
+            <button class="ghost" id="runForecast">Запустить прогноз</button>
+          </div>
+          <div class="signals" id="signals"></div>
+        </div>
+      </section>
+
+      <section class="section" id="schedule">
+        <div class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Расписание и нагрузка</h2>
+              <p>Сводка по учебным занятиям и доступности аудиторий.</p>
+            </div>
+            <button class="secondary" id="reserveRoom">Забронировать аудиторию</button>
+          </div>
+          <div class="schedule" id="scheduleBoard"></div>
+        </div>
+      </section>
+
+      <section class="section" id="reports">
+        <div class="panel">
+          <div class="panel__header">
+            <div>
+              <h2>Система отчётности</h2>
+              <p>Автоматическое формирование приказов, справок и аналитических сводок.</p>
+            </div>
+            <button class="primary" id="generateDoc">Сформировать документ</button>
+          </div>
+          <div class="report-grid" id="reportGrid"></div>
+        </div>
+      </section>
+
+      <section class="section" id="settings">
+        <div class="panel">
+          <div class="panel__header">
+            <h2>Настройки интеграций</h2>
+            <span class="badge badge--warning">Требуется внимание</span>
+          </div>
+          <div class="integrations" id="integrations"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
